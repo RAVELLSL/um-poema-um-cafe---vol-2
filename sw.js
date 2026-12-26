@@ -7,7 +7,8 @@ self.onfetch=e=>{
  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
  e.respondWith((async()=>{
  const c=await caches.open(key);
- try{const r=await fetch(e.request);if(r.ok&&await c.match(e.request))await c.put(e.request,r.clone());return r}
+ try{const script=new URL('app.js',self.registration.scope);
+ const r=await fetch(e.request,e.request.url===script.href?{cache:'reload'}:{});if(r.ok&&await c.match(e.request))await c.put(e.request,r.clone());return r}
  catch{return await c.match(e.request,{ignoreSearch:true})||new Response('Sem conexão. Salve este volume quando estiver online.',{headers:{'Content-Type':'text/plain;charset=utf-8'}})}
  })())
 };
